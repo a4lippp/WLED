@@ -89,18 +89,19 @@ class FourLineDisplayUsermod : public Usermod {
       DisplayType type = FLD_TYPE;    // display type
       bool flip = false;              // flip display 180°
       uint8_t contrast = 10;          // screen contrast
+      uint8_t displayMode = 0;        // 0 = dark, 1 = light
       uint8_t lineHeight = 1;         // 1 row or 2 rows
       uint16_t refreshRate = REFRESH_RATE_MS;     // in ms
       uint32_t screenTimeout = SCREEN_TIMEOUT_MS; // in ms
       bool sleepMode = true;          // allow screen sleep?
-      bool clockMode = false;         // display clock
+      bool clockMode = true;          // display clock
       bool showSeconds = true;        // display clock with seconds
       bool enabled = true;
       bool contrastFix = false;
   
       // Next variables hold the previous known values to determine if redraw is
       // required.
-      String knownSsid = apSSID;
+      char knownSsid[33] = "";
       IPAddress knownIp = IPAddress(4, 3, 2, 1);
       uint8_t knownBrightness = 0;
       uint8_t knownEffectSpeed = 0;
@@ -117,9 +118,14 @@ class FourLineDisplayUsermod : public Usermod {
       bool powerON = true;
   
       bool displayTurnedOff = false;
-      unsigned long nextUpdate = 0;
+      unsigned long lastUpdate = 0;
       unsigned long lastRedraw = 0;
       unsigned long overlayUntil = 0;
+      unsigned long statusPageAt = 0;
+      uint8_t statusMinute = 99;
+      bool statusInitialized = false;
+      bool showPaletteStatus = false;
+      bool knownApActive = apActive;
   
       // Set to 2 or 3 to mark lines 2 or 3. Other values ignored.
       byte markLineNum = 255;
@@ -129,6 +135,7 @@ class FourLineDisplayUsermod : public Usermod {
       static const char _name[];
       static const char _enabled[];
       static const char _contrast[];
+      static const char _displayMode[];
       static const char _refreshRate[];
       static const char _screenTimeOut[];
       static const char _flip[];
@@ -161,7 +168,7 @@ class FourLineDisplayUsermod : public Usermod {
       uint8_t getCols();
       void clear();
       void setPowerSave(uint8_t save);
-      void center(String &line, uint8_t width);
+      void drawCentered(const char *line, uint8_t row);
   
       /**
        * Display the current date and time in large characters
@@ -174,6 +181,7 @@ class FourLineDisplayUsermod : public Usermod {
        * Enable sleep (turn the display off) or clock mode.
        */
       void sleepOrClock(bool enabled);
+      void redrawStatus(bool forceRedraw, unsigned long now);
   
     public:
   
