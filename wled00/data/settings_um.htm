@@ -21,6 +21,13 @@
 
 	function S() {
 		getLoc();
+		try {
+			const uiConfig = JSON.parse(localStorage.getItem('wledUiCfg') || '{}');
+			document.documentElement.dataset.theme = uiConfig.theme && uiConfig.theme.base === 'light' ? 'light' : 'dark';
+		} catch (error) {
+			console.warn('Unable to load saved UI theme', error);
+			document.documentElement.dataset.theme = 'dark';
+		}
 		// load settings and insert values into DOM
 		fetch(getURL('/json/cfg'), {
 			method: 'get'

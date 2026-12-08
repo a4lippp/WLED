@@ -12,4 +12,3 @@ build_flags =
   -D FLD_TYPE=SSD1306_64
   -D I2CSDAPIN=4
   -D I2CSCLPIN=5
-  -D BTNPIN=0,14,12,13

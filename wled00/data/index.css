@@ -37,6 +37,11 @@
 	--bmt: 0;
 	--sti: 42px;
 	--stp: 42px;
+	--m3-surface: var(--c-2);
+	--m3-surface-container: var(--c-3);
+	--m3-surface-container-high: var(--c-4);
+	--m3-outline: var(--c-5);
+	--m3-primary: var(--c-l);
 }
 
 html {
@@ -1661,4 +1666,46 @@ dialog {
 		text-overflow: ellipsis;
 		overflow-x: clip;
 	}
+}
+
+/* M3 Expressive surfaces and controls */
+body {
+	background-color: var(--c-1);
+}
+
+.seg, .pres, .modal, .segt, .plentry {
+	background-color: var(--m3-surface-container);
+	border: 1px solid var(--m3-outline);
+	border-radius: 24px;
+}
+
+.btn, .tab button, .modal .btn, .segin .btn {
+	border-radius: 999px;
+	border-color: var(--m3-outline);
+	background-color: var(--m3-surface-container-high);
+	transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.btn:hover, .tab button:hover, .modal .btn:hover, .segin .btn:hover {
+	border-color: var(--m3-primary);
+	background-color: var(--m3-surface);
+}
+
+.btn:active, .tab button:active {
+	transform: scale(.98);
+}
+
+.tab button.active {
+	border-color: var(--m3-primary);
+	background-color: var(--m3-surface-container-high);
+	color: var(--c-f);
+}
+
+#sliders .sliderwrap, .sbs .sliderwrap {
+	border-radius: 999px;
+	background-color: var(--m3-surface-container);
+}
+
+#sliders input[type="range"], .sbs input[type="range"] {
+	accent-color: var(--m3-primary);
 }
