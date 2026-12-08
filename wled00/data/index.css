@@ -38,10 +38,14 @@
 	--sti: 42px;
 	--stp: 42px;
 	--m3-surface: var(--c-2);
+	--m3-surface-container-low: var(--c-2);
 	--m3-surface-container: var(--c-3);
 	--m3-surface-container-high: var(--c-4);
 	--m3-outline: var(--c-5);
+	--m3-outline-variant: var(--c-4);
 	--m3-primary: var(--c-l);
+	--m3-on-primary: var(--c-f);
+	--m3-on-surface: var(--c-f);
 }
 
 html {
@@ -1673,9 +1677,15 @@ body {
 	background-color: var(--c-1);
 }
 
-.seg, .pres, .modal, .segt, .plentry {
+.seg, .pres, .modal {
 	background-color: var(--m3-surface-container);
-	border: 1px solid var(--m3-outline);
+	border: 1px solid var(--m3-outline-variant);
+	border-radius: 24px;
+}
+
+.segt, .plentry {
+	background-color: var(--m3-surface-container-low);
+	border: 1px solid var(--m3-outline-variant);
 	border-radius: 24px;
 }
 
@@ -1708,4 +1718,70 @@ body {
 
 #sliders input[type="range"], .sbs input[type="range"] {
 	accent-color: var(--m3-primary);
+}
+
+/* Material 3 component roles, using WLED's existing light/dark theme colors. */
+body {
+	font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+}
+
+.wrapper, .bot {
+	background-color: var(--m3-surface);
+}
+
+.tab button {
+	border-radius: 999px;
+	margin: 4px 2px;
+	padding: 8px 14px;
+	transition: color .18s ease, background-color .18s ease;
+}
+
+.tab button.active {
+	background-color: var(--m3-primary) !important;
+	color: var(--m3-on-primary);
+}
+
+button, .btn {
+	border: 1px solid var(--m3-outline);
+	border-radius: 999px;
+	background-color: var(--m3-surface-container-high);
+	color: var(--m3-on-surface);
+	transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+button:hover:not(:disabled), .btn:hover:not(:disabled) {
+	border-color: var(--m3-primary);
+	background-color: var(--m3-surface);
+}
+
+button:focus-visible, .btn:focus-visible, select:focus-visible,
+input:focus-visible, textarea:focus-visible {
+	outline: 2px solid var(--m3-primary);
+	outline-offset: 2px;
+}
+
+button:disabled, .btn:disabled {
+	opacity: .38;
+	cursor: default;
+}
+
+input[type="text"], input[type="number"], select, textarea {
+	border: 1px solid var(--m3-outline);
+	border-radius: 12px;
+	background-color: var(--m3-surface-container-high);
+	color: var(--m3-on-surface);
+}
+
+input[type="checkbox"], input[type="radio"], input[type="range"] {
+	accent-color: var(--m3-primary);
+}
+
+.segin, .presin {
+	border-radius: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	button, .btn, .tab button {
+		transition: none;
+	}
 }
