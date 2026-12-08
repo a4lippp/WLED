@@ -79,6 +79,10 @@ Hue Sync, IR, MQTT, Adalight, Loxone, ESP-NOW, 2D/particle effects, PixelForge,
 Improv Wi-Fi scanning, and the default AudioReactive usermod. Use the standard
 `nodemcuv2` profile if those features are needed.
 
+A prebuilt image for this 4 MB ESP8266 profile is available at
+[`firmware/nodemcuv2_4line_display_compact.bin`](firmware/nodemcuv2_4line_display_compact.bin).
+Install it through the device's `/update` page; do not use it on other targets.
+
 ## Configuration
 
 These settings are available under **Config > Usermods > 4LineDisplay** and are
