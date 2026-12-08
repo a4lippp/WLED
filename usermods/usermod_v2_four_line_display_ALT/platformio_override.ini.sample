@@ -6,9 +6,24 @@ extends = env:nodemcuv2
 board_build.flash_mode = dio
 board_build.f_flash = 40000000L
 upload_speed = 115200
-custom_usermods = ${env:nodemcuv2.custom_usermods} four_line_display_ALT
+custom_usermods = four_line_display_ALT
 build_flags =
   ${env:nodemcuv2.build_flags}
   -D FLD_TYPE=SSD1306_64
   -D I2CSDAPIN=4
   -D I2CSCLPIN=5
+  -D WLED_DISABLE_ALEXA
+  -D WLED_DISABLE_HUESYNC
+  -D WLED_DISABLE_INFRARED
+  -D WLED_DISABLE_MQTT
+  -D WLED_DISABLE_ADALIGHT
+  -D WLED_DISABLE_LOXONE
+  -D WLED_DISABLE_ESPNOW
+  -D WLED_DISABLE_2D
+  -D WLED_DISABLE_PARTICLESYSTEM1D
+  -D WLED_DISABLE_PIXELFORGE
+  -D WLED_DISABLE_IMPROV_WIFISCAN
+lib_ignore =
+  IRremoteESP8266
+  AsyncMqttClient
+  wled-espnow

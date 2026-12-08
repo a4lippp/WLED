@@ -70,8 +70,14 @@ does not store Wi-Fi credentials or contact an external service.
 
 Copy `platformio_override.ini.sample` to `platformio_override.ini` in the
 repository root. It enables this usermod and selects SSD1306 128x64, I2C pins
-SDA=4/SCL=5, the four button pins, 4 MB flash, and DIO mode. It contains no
+SDA=4/SCL=5, the three button pins, 4 MB flash, and DIO mode. It contains no
 network credentials.
+
+This compact profile keeps core LED control, Wi-Fi, the web UI/WebSockets,
+OTA, and this display usermod. To reduce flash and RAM use, it disables Alexa,
+Hue Sync, IR, MQTT, Adalight, Loxone, ESP-NOW, 2D/particle effects, PixelForge,
+Improv Wi-Fi scanning, and the default AudioReactive usermod. Use the standard
+`nodemcuv2` profile if those features are needed.
 
 ## Configuration
 
