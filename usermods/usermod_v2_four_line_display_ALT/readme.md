@@ -19,17 +19,18 @@ The supplied build profile targets a 4 MB Wemos D1 Mini with DIO flash:
 |---|---|---:|
 | OLED SDA | D2 | 4 |
 | OLED SCL | D1 | 5 |
-| Case button 1 | D6 | 12 |
-| Case button 2 | D7 | 13 |
-| Case button 3 | D4 | 2 |
+| Case button 0 | D3 | 0 |
+| Case button 1 | D0 | 16 |
+| Case button 2 | D6 | 12 |
+| Case button 3 | D7 | 13 |
 
-Connect each button between its GPIO and GND. They use internal pull-ups and
-control the display and media only: D4 changes display page (long press sends
-Previous), D6 sends Play/Pause (short press) or toggles display sleep (long
-press), and D7 sends Next. The usermod debounces input in its normal loop and
-does not issue WLED LED actions. D4/GPIO2 is a boot-strap pin; do not hold it
-while powering on or resetting the board, as this can prevent normal boot. The
-firmware waits five seconds after setup before reading the buttons.
+Connect each button between its GPIO and GND. D3, D6, and D7 use internal
+pull-ups; D0/GPIO16 needs an external 10 kOhm pull-up to 3.3 V. They control
+the display and media only: D3 changes display page, D0 sends Previous, D6 sends
+Play/Pause (short press) or toggles display sleep (long press), and D7 sends
+Next. The usermod debounces input in its normal loop and does not issue WLED
+LED actions. GPIO0 is a boot-strap pin, so do not hold D3 while powering on or
+resetting the board; firmware waits five seconds after setup before reading it.
 If D6 or D7 is assigned as a WLED button, the usermod reads it and suppresses
 the default WLED action while its display is active. Pins allocated to another
 function are skipped.
