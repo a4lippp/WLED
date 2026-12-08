@@ -19,53 +19,18 @@ The supplied build profile targets a 4 MB Wemos D1 Mini with DIO flash:
 |---|---|---:|
 | OLED SDA | D2 | 4 |
 | OLED SCL | D1 | 5 |
-| Case button 0 | D3 | 0 |
-| Case button 1 | D0 | 16 |
-| Case button 2 | D6 | 12 |
-| Case button 3 | D7 | 13 |
+| Button 0 | D3 | 0 |
+| Button 1 | D5 | 14 |
+| Button 2 | D6 | 12 |
+| Button 3 | D7 | 13 |
 
-Connect each button between its GPIO and GND. D3, D6, and D7 use internal
-pull-ups; D0/GPIO16 needs an external 10 kOhm pull-up to 3.3 V. They control
-the display and media only: D3 changes display page, D0 sends Previous, D6 sends
-Play/Pause (short press) or toggles display sleep (long press), and D7 sends
-Next. The usermod debounces input in its normal loop and does not issue WLED
-LED actions. GPIO0 is a boot-strap pin, so do not hold D3 while powering on or
-resetting the board; firmware waits five seconds after setup before reading it.
-If D6 or D7 is assigned as a WLED button, the usermod reads it and suppresses
-the default WLED action while its display is active. Pins allocated to another
-function are skipped.
-
-The pages are WLED status, PC hardware status, media status, and clock. The
-default Auto mode switches between WLED status and a clock while waiting for
-the PC, and rotates through the available pages when telemetry is present.
-The four configurable metric rows can show CPU, GPU, RAM, FPS, media, clock/IP,
-or nothing, with optional compact progress bars.
-
-PC data arrives over the configured UDP port (default 4210). CPU and memory
-load are provided by the companion Windows bridge; GPU load is shown when
-`nvidia-smi` is installed. The bridge sends FPS as unavailable by default
-because Windows does not expose a generic game-FPS counter; the firmware
-accepts a numeric `fps` field from a compatible status sender. Windows apps
-that publish a Global System Media Transport Controls session can provide
-their title, artist, and playback state. Availability depends on the media app
-and its Windows integration.
-
-### Windows PC bridge
-
-The companion app polls Windows media sessions and sends compact status
-packets to the controller. It listens for button commands on UDP port 4211.
-Install Python 3.10+ and the pinned dependencies, then run:
-
-```powershell
-cd usermods\usermod_v2_four_line_display_ALT\pc_bridge
-py -m pip install -r requirements.txt
-py pc_bridge.py --esp-ip 192.168.1.10 --udp-port 4210
-```
-
-Replace the example address with the controller's IP. Set `--udp-port` to
-match the usermod's `udpPort` setting. Allow UDP port 4211 through the PC
-firewall on the local network if button commands are not received. The bridge
-does not store Wi-Fi credentials or contact an external service.
+Connect each button between its GPIO and GND. The profile configures them as
+WLED push buttons, which are active LOW and use the ESP8266 internal pull-ups.
+GPIO0 is a boot-strap pin: do not hold its button while powering on or resetting
+the board. WLED samples buttons from its normal main loop after firmware setup.
+If an existing `cfg.json` has button settings, configure these four pins under
+WLED's Hardware settings; saved hardware settings take precedence over build
+defaults.
 
 ## Build profile
 
@@ -89,17 +54,14 @@ Install it through the device's `/update` page; do not use it on other targets.
 These settings are available under **Config > Usermods > 4LineDisplay** and are
 stored in `cfg.json`:
 
-* `enabled`, `type`, `displayMode`, `contrast`, `flip`, `refreshRate-ms`,
-  `screenTimeOutSec`, and `i2c-freq-kHz` - core display configuration
-* `uiStyle` - SmallOLED Bars, Compact Text, or WLED Classic
-* `defaultPage` - Auto, PC HW Info, Media Player, WLED Status, or Clock
-* `line1Metric` through `line4Metric` - CPU, GPU, RAM, FPS, Media, Clock/IP,
-  or None
-* `showBars` - show compact metric bars where applicable
-* `udpPort` - PC telemetry UDP port, default 4210
-* `sleepMode`, `clockMode`, and `showSeconds` - display sleep and legacy clock
-  behavior
+* `enabled` - enable or disable the usermod
+* `type` - display type; select SSD1306 128x64 for the supplied profile
+* `displayMode` - Dark Mode (normal OLED polarity) or Light Mode (inverse text)
+* `refreshRate-ms` - refresh interval, clamped to 250-5000 ms on ESP8266
+* `screenTimeOutSec`, `sleepMode`, `clockMode`, and `showSeconds` - screen
+  saver and clock behavior
+* `contrast`, `flip`, and `i2c-freq-kHz` - display configuration
 
 The ESP8266 loop skips display work while LEDs are updating and redraws only at
-the configured interval. UDP parsing is bounded and display text uses
-fixed-size buffers to avoid repeated heap allocations in the update path.
+the configured interval. Display text uses fixed-size buffers to avoid repeated
+heap allocations in the update path.
