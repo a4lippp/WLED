@@ -159,7 +159,7 @@ class FourLineDisplayUsermod : public Usermod {
       static constexpr size_t PC_HOST_BUFFER_SIZE = 24;
       static constexpr unsigned long BUTTON_DEBOUNCE_MS = 35;
       static constexpr unsigned long BUTTON_LONG_PRESS_MS = 700;
-      static constexpr unsigned long GPIO0_STARTUP_DELAY_MS = 5000;
+      static constexpr unsigned long BUTTON_STARTUP_DELAY_MS = 5000;
       static constexpr unsigned long PC_STATUS_TIMEOUT_MS = 5000;
       static constexpr unsigned long AUTO_PAGE_INTERVAL_MS = 8000;
 
@@ -203,8 +203,8 @@ class FourLineDisplayUsermod : public Usermod {
       bool pcButtonsReady = false;
       bool manualScreenSleep = false;
       bool manualPageOverride = false;
-      bool pcButtonPinReady[4] = {};
-      PcButtonState pcButtonState[4];
+      bool pcButtonPinReady[3] = {};
+      PcButtonState pcButtonState[3];
 
       void startPcUdp();
       void pollPcUdp();
