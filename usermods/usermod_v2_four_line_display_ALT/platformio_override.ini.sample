@@ -1,11 +1,15 @@
 [platformio]
-default_envs = esp32dev_fld
+default_envs = nodemcuv2_4line_display
 
-[env:esp32dev_fld]
-extends = env:esp32dev
-custom_usermods = ${env:esp32dev.custom_usermods} four_line_display_ALT
+[env:nodemcuv2_4line_display]
+extends = env:nodemcuv2
+board_build.flash_mode = dio
+board_build.f_flash = 40000000L
+upload_speed = 115200
+custom_usermods = ${env:nodemcuv2.custom_usermods} four_line_display_ALT
 build_flags =
-    ${env:esp32dev.build_flags}
-    -D FLD_TYPE=SH1106
-    -D I2CSCLPIN=27
-    -D I2CSDAPIN=26
+  ${env:nodemcuv2.build_flags}
+  -D FLD_TYPE=SSD1306_64
+  -D I2CSDAPIN=4
+  -D I2CSCLPIN=5
+  -D BTNPIN=0,14,12,13
